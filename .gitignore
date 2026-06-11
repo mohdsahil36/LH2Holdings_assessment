@@ -33,6 +33,12 @@ yarn-error.log*
 # env files (can opt-in for committing if needed)
 .env*
 
+# local agent and graph metadata
+AGENTS.md
+/.agents/
+/.codex/
+/graphify-out/
+
 # vercel
 .vercel
 
