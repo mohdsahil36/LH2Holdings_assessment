@@ -1,36 +1,80 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# The Herald
 
-## Getting Started
+A small production-minded news website built with Next.js App Router and TypeScript. It includes a responsive home feed, article detail route, light/dark theme support, skeleton states, lazy image handling, and a fresh-news ticker.
 
-First, run the development server:
+## Run Locally
+
+Create a local environment file:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+cp .env.example .env.local
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Add the news API settings:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```env
+NEWS_API_KEY=your_api_key_here
+NEWS_API_URL=https://newsapi.org/v2/top-headlines
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Install and run:
 
-## Learn More
+```bash
+npm install
+npm run dev
+```
 
-To learn more about Next.js, take a look at the following resources:
+Open:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```txt
+http://localhost:3000
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Production check:
 
-## Deploy on Vercel
+```bash
+npm run build
+npm run start
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Architecture Decisions
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `app/` owns App Router routes, API routes, layout, loading states, and global theme tokens.
+- `features/news/` owns news-specific UI, hooks, types, and page composition.
+- `components/layout/` owns shared shell components like Navbar and Footer.
+- `components/ui/` holds small reusable primitives such as `Container` and `Skeleton`.
+- Design tokens live in `app/globals.css` and reusable Tailwind class groups live in `*.styles.ts` files.
+- News data is fetched through local API routes so `NEWS_API_KEY` stays server-side.
+- Home sections are derived from one normalized article list:
+  - hero: first article
+  - top stories: next three
+  - latest ticker: following articles
+  - editor picks: next four
+- Theme is controlled through `data-theme`, persisted in `localStorage`, and initialized in the document head to avoid a flash of the wrong theme.
+- Search is client-side over the already-loaded feed and writes a debounced `?q=` query to the URL.
+- Third-party news images use `next/image` with `unoptimized` because some publishers block Next's image optimizer requests.
+
+## Gradient Backdrop
+
+The home hero uses a CSS gradient token, `--hero-gradient`, defined separately for light and dark themes. The component consumes it with `bg-[image:var(--hero-gradient)]`, so the visual treatment stays theme-aware and centralized.
+
+This avoids large gradient image assets, keeps layout stable, and has minimal runtime cost. Text on the desktop hero continues to use semantic foreground tokens for contrast. Mobile hero text sits on the article image with a dark overlay to preserve readability.
+
+## Loading And Freshness
+
+- Feed and article pages use skeleton placeholders sized to match the final layout.
+- Below-the-fold images are lazy-loaded.
+- The news API fetch uses `revalidate: 300`, keeping top stories reasonably fresh without calling the provider on every request.
+- For breaking-news freshness, I would add short-interval SWR polling only to the change/top-stories data, not the entire page.
+
+## What I Would Do With More Time
+
+- Add real category mapping by fetching category-specific endpoints instead of rotating display labels.
+- Add robust image fallback handling for publisher images that return hotlinking errors.
+- Improve article detail typography and related-story recommendations.
+
+## Lighthouse
+
+Lighthouse report screenshot:
+
+<img src="public/assets/lighthouse-metrics.png" alt="Lighthouse metrics" width="720" />
