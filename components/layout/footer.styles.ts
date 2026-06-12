@@ -14,16 +14,16 @@ export const footerStyles = {
   columnTitle:
     "align-middle text-[0.875rem] font-semibold leading-5 tracking-[0] text-foreground",
   copyrightText:
-    "align-middle text-[0.875rem] font-normal leading-5 tracking-[0] text-[#737373]",
-  footer: "mt-12 w-full bg-[#F7F7F8]",
+    "align-middle text-[0.875rem] font-normal leading-5 tracking-[0] text-footer-muted",
+  footer: "mt-12 w-full bg-footer",
   followColumn: "col-span-2 w-full space-y-4 md:col-span-1 md:w-[16.5rem]",
   inner: `mx-auto w-full ${layoutStyles.contentWidth} ${layoutStyles.pageGutter} py-10 md:py-14`,
   linkColumn: "flex w-full flex-col gap-2 md:h-[8.5rem] md:w-[16.5rem]",
   linkItem:
-    "align-middle text-[0.875rem] font-normal leading-5 tracking-[0] text-[#737373]",
+    "align-middle text-[0.875rem] font-normal leading-5 tracking-[0] text-footer-muted",
   linkList: "space-y-2",
   legalLink:
-    "align-middle text-[0.875rem] font-normal leading-5 tracking-[0] text-[#737373]",
+    "align-middle text-[0.875rem] font-normal leading-5 tracking-[0] text-footer-muted",
   socialButton:
     "size-9 rounded-[0.375rem] bg-background shadow-[0_0.0625rem_0.1875rem_0_rgba(0,0,0,0.12)]",
   socialList: "flex gap-2",

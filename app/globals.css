@@ -9,6 +9,14 @@
   --foreground: #0e0f12;
   --surface: #ffffff;
   --surface-muted: #f4f5f7;
+  --footer: #f7f7f8;
+  --footer-muted: #737373;
+  --hero-gradient: radial-gradient(
+      circle at 12% 18%,
+      rgb(214 37 59 / 0.12),
+      transparent 28rem
+    ),
+    linear-gradient(135deg, #ffffff 0%, #f7f7f8 54%, #fff3f5 100%);
   --border: #e5e7eb;
   --muted-foreground: #5f6672;
   --brand: #0e0f12;
@@ -20,6 +28,14 @@
   --foreground: #ffffff;
   --surface: #17191f;
   --surface-muted: #20232b;
+  --footer: #17191f;
+  --footer-muted: #a7adb8;
+  --hero-gradient: radial-gradient(
+      circle at 14% 16%,
+      rgb(214 37 59 / 0.24),
+      transparent 28rem
+    ),
+    linear-gradient(135deg, #0e0f12 0%, #17191f 58%, #251218 100%);
   --border: #2e323c;
   --muted-foreground: #a7adb8;
   --brand: #ffffff;
@@ -31,6 +47,8 @@
   --color-foreground: var(--foreground);
   --color-surface: var(--surface);
   --color-surface-muted: var(--surface-muted);
+  --color-footer: var(--footer);
+  --color-footer-muted: var(--footer-muted);
   --color-border: var(--border);
   --color-muted-foreground: var(--muted-foreground);
   --color-brand: var(--brand);
@@ -46,4 +64,14 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+@keyframes latestTicker {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
 }

@@ -13,11 +13,10 @@ export function Container({
   size = "page",
 }: ContainerProps) {
   const width = size === "article" ? "max-w-3xl" : layoutStyles.contentWidth;
+  const gutter = layoutStyles.pageGutter;
 
   return (
-    <div
-      className={`mx-auto w-full ${layoutStyles.pageGutter} ${width} ${className}`}
-    >
+    <div className={`mx-auto w-full ${gutter} ${width} ${className}`}>
       {children}
     </div>
   );

@@ -11,6 +11,7 @@ export const navbarStyles = {
     "flex size-10 items-center justify-center text-foreground sm:size-9",
   mobileMenuButton:
     "flex size-10 items-center justify-center text-foreground sm:hidden",
+  mobileMenuIcon: "size-5 shrink-0 bg-current",
   nav: `mx-auto flex h-14 w-full items-center justify-between gap-4 ${layoutStyles.contentWidth} ${layoutStyles.pageGutter}`,
   navList:
     "hidden min-w-0 flex-1 items-center justify-center gap-2 overflow-x-auto text-sm font-medium text-muted-foreground sm:flex",
@@ -18,6 +19,13 @@ export const navbarStyles = {
     "flex h-9 w-[5.346875rem] items-center justify-center gap-1.5 rounded-lg px-3 py-2 align-middle text-[0.875rem] font-semibold leading-5 tracking-normal transition-colors hover:bg-surface-muted hover:text-foreground",
   navLinkActive: "text-[#D30046]",
   navLinkInactive: "text-muted-foreground",
+  searchPanel:
+    "absolute inset-x-0 top-14 border-b border-border bg-background",
+  searchPanelInner:
+    `mx-auto flex h-14 w-full items-center ${layoutStyles.contentWidth} ${layoutStyles.pageGutter}`,
+  searchInput:
+    "h-10 w-full rounded-md border border-border bg-surface px-3 text-sm text-foreground outline-none placeholder:text-muted-foreground focus:border-[#D6253B]",
+  searchIcon: "size-5 shrink-0 bg-current",
   themeButton:
     "hidden size-9 items-center justify-center text-foreground sm:flex",
 };
